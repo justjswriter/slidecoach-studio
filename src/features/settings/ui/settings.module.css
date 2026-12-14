@@ -1,0 +1,4 @@
+.list { display: grid; gap: 16px; }
+.toggle { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.toggle input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+.toggle small { display: block; font-size: 13px; color: var(--text-muted); }

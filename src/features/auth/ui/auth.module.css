@@ -1,0 +1,3 @@
+.form { display: grid; gap: 16px; }
+.form button { justify-self: start; }
+.error { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--critical-soft); color: var(--critical); }

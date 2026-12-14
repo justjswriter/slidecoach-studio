@@ -1,0 +1,14 @@
+.bell { position: relative; }
+.bell > button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; }
+.badge { min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--critical); color: var(--surface); font-size: 12px; line-height: 20px; text-align: center; }
+.popover { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 10; width: min(330px, calc(100vw - 32px)); max-height: 360px; overflow: auto; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 32px rgb(10 18 32 / 16%); }
+.popover p { margin: 0; color: var(--text-muted); }
+.popover ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.popover li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 8px; font-size: 14px; }
+.popover time { color: var(--text-muted); }
+.success { background: var(--good-soft); color: var(--good); }
+.error { background: var(--critical-soft); color: var(--critical); }
+.toaster { position: fixed; right: 20px; bottom: 20px; z-index: 20; display: grid; gap: 10px; width: min(360px, calc(100vw - 40px)); }
+.toaster p { margin: 0; padding: 12px 16px; border-radius: 10px; font-weight: 550; box-shadow: 0 8px 24px rgb(10 18 32 / 18%); }
+
+@media (max-width: 900px) { .popover { top: calc(100% + 8px); bottom: auto; } }
