@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { SelectField, TextField } from '@/shared/ui'
 import { remarkLabels, remarkTypes, type RemarkType } from '../model/types'
 import styles from './journal.module.css'
@@ -33,3 +34,6 @@ export function JournalToolbar({ query, type, onQueryChange, onTypeChange }: Jou
     </div>
   )
 }
+
+/** Обработчики приходят стабильными, поэтому панель не перерисовывается при отметках и сортировке. */
+export const MemoJournalToolbar = memo(JournalToolbar)

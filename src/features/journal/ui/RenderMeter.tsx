@@ -17,7 +17,7 @@ export function MeasuredArea({ children }: { children: ReactNode }) {
   )
 }
 
-export function RenderMeter() {
+export function RenderMeter({ children }: { children?: ReactNode }) {
   const stats = useSyncExternalStore(renderStats.subscribe, renderStats.get)
 
   return (
@@ -28,6 +28,7 @@ export function RenderMeter() {
       data-last-ms={stats.lastMs.toFixed(2)}
       data-rows={stats.rowsInDom}
     >
+      {children}
       <span>
         Последний рендер <strong>{stats.commits ? ms(stats.lastMs) : '—'}</strong>
       </span>

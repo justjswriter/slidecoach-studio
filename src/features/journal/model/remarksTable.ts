@@ -1,7 +1,9 @@
 import { remarkLabels, remarkTypes, type Remark, type RemarkFilters, type RemarkSummary, type SortState } from './types'
 
+/** Фильтр сохраняет порядок записей, поэтому его можно применять к уже отсортированному списку. */
 export function filterRemarks(remarks: Remark[], { query, type }: RemarkFilters): Remark[] {
   const text = query.trim().toLowerCase()
+  if (!text && !type) return remarks
   return remarks.filter(
     (remark) =>
       (!type || remark.type === type) &&
@@ -11,7 +13,22 @@ export function filterRemarks(remarks: Remark[], { query, type }: RemarkFilters)
 
 const sortValue = (remark: Remark, key: SortState['key']) => (key === 'type' ? remarkLabels[remark.type] : remark[key])
 
+// Один объект сравнения на всё приложение. Вызов localeCompare(…, 'ru') готовит правила сравнения
+// заново при каждом сравнении, а сортировка 5 000 строк делает их около 60 000.
+const collator = new Intl.Collator('ru')
+
 export function sortRemarks(remarks: Remark[], { key, direction }: SortState): Remark[] {
+  const sign = direction === 'asc' ? 1 : -1
+  return [...remarks].sort((a, b) => {
+    const x = sortValue(a, key)
+    const y = sortValue(b, key)
+    const order = typeof x === 'number' && typeof y === 'number' ? x - y : collator.compare(String(x), String(y))
+    return sign * order
+  })
+}
+
+/** Исходная сортировка из первой версии. Оставлена только для режима сравнения. */
+export function sortRemarksBaseline(remarks: Remark[], { key, direction }: SortState): Remark[] {
   const sign = direction === 'asc' ? 1 : -1
   return [...remarks].sort((a, b) => {
     const x = sortValue(a, key)

@@ -7,3 +7,6 @@
 .login p { margin: 4px 0 24px; color: var(--text-muted); }
 .login .hint { margin: 20px 0 0; font-size: 13px; }
 @media (max-width: 900px) { .columns { grid-template-columns: minmax(0, 1fr); } }
+.versions { display: flex; padding: 2px; border-radius: 8px; background: var(--surface-muted); }
+.versions a { padding: 4px 10px; border-radius: 6px; color: var(--text-muted); text-decoration: none; white-space: nowrap; }
+.versions a[aria-current='page'] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgb(10 18 32 / 12%); }

@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { formatCount } from '../model/remarksTable'
 import { remarkLabels, type RemarkSummary } from '../model/types'
 import styles from './journal.module.css'
@@ -30,3 +31,5 @@ export function JournalStats({ summary }: { summary: RemarkSummary }) {
     </dl>
   )
 }
+
+export const MemoJournalStats = memo(JournalStats)

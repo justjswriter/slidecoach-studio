@@ -1,4 +1,4 @@
-export { AsyncView } from './AsyncView'
+export { AsyncView, Skeletons } from './AsyncView'
 export { Button } from './Button'
 export { SelectField, TextField, type SelectOption } from './Field'
 export { Modal } from './Modal'

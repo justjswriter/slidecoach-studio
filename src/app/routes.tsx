@@ -1,12 +1,16 @@
+import { lazy } from 'react'
 import { Navigate, type RouteObject } from 'react-router'
 import { useAuth } from '@/features/auth'
-import { DashboardPage } from '@/pages/DashboardPage'
-import { JournalPage } from '@/pages/JournalPage'
 import { LoginPage } from '@/pages/LoginPage'
-import { SettingsPage } from '@/pages/SettingsPage'
-import { TalksPage } from '@/pages/TalksPage'
-import { TasksPage } from '@/pages/TasksPage'
 import { AppLayout } from './AppLayout'
+
+// Код каждой страницы — отдельный файл сборки. Браузер скачивает его при первом переходе на страницу.
+// Страница входа остаётся в основном файле: гость видит её первой.
+const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
+const TalksPage = lazy(() => import('@/pages/TalksPage').then((m) => ({ default: m.TalksPage })))
+const TasksPage = lazy(() => import('@/pages/TasksPage').then((m) => ({ default: m.TasksPage })))
+const JournalPage = lazy(() => import('@/pages/JournalPage').then((m) => ({ default: m.JournalPage })))
+const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })))
 
 function PrivateArea() {
   const { session } = useAuth()

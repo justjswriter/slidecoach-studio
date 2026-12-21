@@ -24,17 +24,20 @@ export function AsyncView({ status, error, onRetry, isEmpty, emptyText, children
     )
   }
 
-  if (status !== 'succeeded') {
-    return (
-      <div role="status" aria-label="Загрузка" className={styles.skeletons}>
-        <div className={styles.skeleton} />
-        <div className={styles.skeleton} />
-        <div className={styles.skeleton} />
-      </div>
-    )
-  }
+  if (status !== 'succeeded') return <Skeletons />
 
   if (isEmpty) return <p className={styles.message}>{emptyText ?? 'Пока ничего нет.'}</p>
 
   return children
+}
+
+/** Заглушка на время загрузки данных или кода страницы. */
+export function Skeletons() {
+  return (
+    <div role="status" aria-label="Загрузка" className={styles.skeletons}>
+      <div className={styles.skeleton} />
+      <div className={styles.skeleton} />
+      <div className={styles.skeleton} />
+    </div>
+  )
 }

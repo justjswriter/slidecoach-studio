@@ -1,8 +1,9 @@
+import { Suspense } from 'react'
 import { NavLink, Outlet } from 'react-router'
 import { useAuth } from '@/features/auth'
 import { NotificationBell, Toaster } from '@/features/notifications'
 import { useSettings } from '@/features/settings'
-import { Button } from '@/shared/ui'
+import { Button, Skeletons } from '@/shared/ui'
 import styles from './AppLayout.module.css'
 
 const links = [
@@ -40,7 +41,10 @@ export function AppLayout() {
         </div>
       </aside>
       <main className={styles.content}>
-        <Outlet />
+        {/* Пока загружается код страницы, меню остаётся на месте, а вместо страницы видна заглушка. */}
+        <Suspense fallback={<Skeletons />}>
+          <Outlet />
+        </Suspense>
       </main>
       {settings.showToasts && <Toaster />}
     </div>

@@ -1,14 +1,11 @@
+import { memo } from 'react'
+import { List, type RowComponentProps } from 'react-window'
+import { cn } from '@/shared/lib/cn'
 import type { Remark, SortKey, SortState } from '../model/types'
-import { JournalRow } from './JournalRow'
+import { MemoRemarkCells } from './RemarkCells'
 import styles from './journal.module.css'
 
-interface JournalTableProps {
-  remarks: Remark[]
-  reviewed: ReadonlySet<string>
-  sort: SortState
-  onSort: (key: SortKey) => void
-  onToggle: (id: string) => void
-}
+const ROW_HEIGHT = 48
 
 const columns: Array<{ key: SortKey | null; label: string }> = [
   { key: 'date', label: 'Дата' },
@@ -20,7 +17,12 @@ const columns: Array<{ key: SortKey | null; label: string }> = [
   { key: null, label: 'Разобрано' },
 ]
 
-export function JournalHead({ sort, onSort }: Pick<JournalTableProps, 'sort' | 'onSort'>) {
+interface JournalHeadProps {
+  sort: SortState
+  onSort: (key: SortKey) => void
+}
+
+export function JournalHead({ sort, onSort }: JournalHeadProps) {
   return (
     <div className={styles.head}>
       {columns.map(({ key, label }) =>
@@ -37,21 +39,48 @@ export function JournalHead({ sort, onSort }: Pick<JournalTableProps, 'sort' | '
   )
 }
 
-/** Исходная версия: в DOM попадают все строки сразу, даже те, которых не видно. */
+const MemoJournalHead = memo(JournalHead)
+
+interface RowData {
+  remarks: Remark[]
+  reviewed: ReadonlySet<string>
+  onToggle: (id: string) => void
+}
+
+/** react-window передаёт сюда только видимые строки и их положение. */
+function VirtualRow({ index, style, ariaAttributes, remarks, reviewed, onToggle }: RowComponentProps<RowData>) {
+  const remark = remarks[index]
+  if (!remark) return null
+  const isReviewed = reviewed.has(remark.id)
+  return (
+    <div {...ariaAttributes} style={style} data-journal-row className={cn(styles.row, isReviewed && styles.reviewed)}>
+      <MemoRemarkCells remark={remark} isReviewed={isReviewed} onToggle={onToggle} />
+    </div>
+  )
+}
+
+// Ключ строки — id записи, а не номер: после сортировки React узнаёт ту же строку на новом месте.
+const rowKey = (index: number, { remarks }: RowData) => remarks[index]?.id ?? index
+
+interface JournalTableProps extends JournalHeadProps, RowData {}
+
+/** Оптимизированная версия: в DOM только видимые строки и небольшой запас сверху и снизу. */
 export function JournalTable({ remarks, reviewed, sort, onSort, onToggle }: JournalTableProps) {
   return (
     <div className={styles.table}>
-      <JournalHead sort={sort} onSort={onSort} />
-      <div role="list" aria-label="Замечания" className={styles.body}>
-        {remarks.map((remark) => (
-          <JournalRow
-            key={remark.id}
-            remark={remark}
-            isReviewed={reviewed.has(remark.id)}
-            onToggle={() => onToggle(remark.id)}
-          />
-        ))}
-      </div>
+      <MemoJournalHead sort={sort} onSort={onSort} />
+      <List
+        role="list"
+        aria-label="Замечания"
+        className={styles.body}
+        rowComponent={VirtualRow}
+        rowCount={remarks.length}
+        rowHeight={ROW_HEIGHT}
+        rowKey={rowKey}
+        rowProps={{ remarks, reviewed, onToggle }}
+        overscanCount={6}
+        defaultHeight={560}
+      />
     </div>
   )
 }
