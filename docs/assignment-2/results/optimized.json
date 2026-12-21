@@ -1,0 +1,99 @@
+{
+ "label": "optimized",
+ "base": "http://localhost:4312",
+ "loginJs": {
+  "files": [
+   "index-AClUGoqe.js",
+   "dates-DqXzTlDB.js",
+   "browser-8VxejWee.js"
+  ],
+  "kb": 278.8
+ },
+ "journalJs": [
+  "index-AClUGoqe.js",
+  "dates-DqXzTlDB.js",
+  "browser-8VxejWee.js",
+  "JournalPage-CK_Oi6QE.js",
+  "PageHeader-C4IuAfvz.js"
+ ],
+ "load": {
+  "rowsVisibleMs": 922.3,
+  "blockingMs": 0,
+  "longestTaskMs": 0,
+  "mountRenderMs": 17.3,
+  "raw": [
+   {
+    "rowsAt": 1002,
+    "tbt": 0,
+    "longest": 0,
+    "mountMs": 24,
+    "commits": 6,
+    "rows": 18
+   },
+   {
+    "rowsAt": 826.9000000003725,
+    "tbt": 0,
+    "longest": 0,
+    "mountMs": 18.3,
+    "commits": 6,
+    "rows": 18
+   },
+   {
+    "rowsAt": 696.4000000003725,
+    "tbt": 0,
+    "longest": 0,
+    "mountMs": 16.5,
+    "commits": 6,
+    "rows": 18
+   },
+   {
+    "rowsAt": 922.2999999998137,
+    "tbt": 0,
+    "longest": 0,
+    "mountMs": 17.3,
+    "commits": 6,
+    "rows": 18
+   },
+   {
+    "rowsAt": 924.6000000000931,
+    "tbt": 0,
+    "longest": 0,
+    "mountMs": 16.7,
+    "commits": 6,
+    "rows": 18
+   }
+  ]
+ },
+ "dom": {
+  "nodes": 284,
+  "rows": 18
+ },
+ "heapMb": 4.9,
+ "typing": {
+  "renderMedianMs": 4.1,
+  "renderMaxMs": 7.4,
+  "responseMedianMs": 0,
+  "responseMaxMs": 24,
+  "n": 36
+ },
+ "toggle": {
+  "renderMedianMs": 1.5,
+  "renderMaxMs": 2.1,
+  "responseMedianMs": 0,
+  "responseMaxMs": 24,
+  "n": 10
+ },
+ "sort": {
+  "renderMedianMs": 16.5,
+  "renderMaxMs": 16.6,
+  "responseMedianMs": 24,
+  "responseMaxMs": 24,
+  "n": 6
+ },
+ "scroll": {
+  "renderMs": 35.1,
+  "commits": 21,
+  "blockingMs": 0
+ },
+ "errors": []
+}

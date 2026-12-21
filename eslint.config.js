@@ -14,7 +14,7 @@ const deepFeatureImport = {
 }
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-profile', 'coverage', 'public'] },
+  { ignores: ['dist', 'dist-profile', 'coverage', 'public', 'docs'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
