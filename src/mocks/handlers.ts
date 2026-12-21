@@ -3,6 +3,7 @@ import type { Talk } from '@/features/talks'
 import type { Task } from '@/features/tasks'
 import { storageKeys } from '@/shared/config/storageKeys'
 import { demoCredentials, mockDb } from './db'
+import { getRemarks } from './remarks'
 
 const failure = (status: number, message: string) => HttpResponse.json({ message }, { status })
 
@@ -88,4 +89,6 @@ export const handlers = [
     const { rehearsals } = mockDb.read()
     return HttpResponse.json(talkId ? rehearsals.filter((item) => item.talkId === talkId) : rehearsals)
   }),
+
+  http.get('*/api/remarks', async ({ request }) => (await guard(request)) ?? HttpResponse.json(getRemarks())),
 ]

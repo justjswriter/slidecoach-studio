@@ -1,6 +1,7 @@
 import { combineReducers, configureStore, type UnknownAction } from '@reduxjs/toolkit'
 import { rehearsalsSlice } from '@/features/analytics'
 import { authSlice, sessionEnded } from '@/features/auth'
+import { remarksSlice } from '@/features/journal'
 import { notificationsSlice } from '@/features/notifications'
 import { talksSlice } from '@/features/talks'
 import { tasksSlice } from '@/features/tasks'
@@ -13,6 +14,7 @@ const appReducer = combineReducers({
   [talksSlice.reducerPath]: talksSlice.reducer,
   [tasksSlice.reducerPath]: tasksSlice.reducer,
   [rehearsalsSlice.reducerPath]: rehearsalsSlice.reducer,
+  [remarksSlice.reducerPath]: remarksSlice.reducer,
   [notificationsSlice.reducerPath]: notificationsSlice.reducer,
 })
 

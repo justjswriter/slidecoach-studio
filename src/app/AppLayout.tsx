@@ -9,6 +9,7 @@ const links = [
   { to: '/', label: 'Аналитика' },
   { to: '/talks', label: 'Выступления' },
   { to: '/tasks', label: 'Задачи' },
+  { to: '/journal', label: 'Журнал замечаний' },
   { to: '/settings', label: 'Профиль и настройки' },
 ]
 
