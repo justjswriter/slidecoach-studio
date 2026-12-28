@@ -19,6 +19,7 @@ const RegistryTalkPage = lazy(() => import('@/pages/RegistryTalkPage').then((m) 
 const OverviewTab = lazy(() => import('@/pages/RegistryTalkPage').then((m) => ({ default: m.OverviewTab })))
 const RehearsalsTab = lazy(() => import('@/pages/RegistryTalkPage').then((m) => ({ default: m.RehearsalsTab })))
 const ReviewTab = lazy(() => import('@/pages/ReviewTab').then((m) => ({ default: m.ReviewTab })))
+const RegisterPage = lazy(() => import('@/pages/RegisterPage').then((m) => ({ default: m.RegisterPage })))
 const UsersPage = lazy(() => import('@/pages/UsersPage').then((m) => ({ default: m.UsersPage })))
 const UserPage = lazy(() => import('@/pages/UsersPage').then((m) => ({ default: m.UserPage })))
 const RolesPage = lazy(() => import('@/pages/UsersPage').then((m) => ({ default: m.RolesPage })))
@@ -31,7 +32,15 @@ function Home() {
 }
 
 export const routes: RouteObject[] = [
-  { path: '/login', element: <GuestOnly />, children: [{ index: true, element: <LoginPage /> }] },
+  {
+    element: <GuestOnly />,
+    errorElement: <RouteError />,
+    children: [
+      { path: '/login', element: <LoginPage /> },
+      // Один маршрут на все шаги: при смене шага меняется только параметр, и форма не создаётся заново.
+      { path: '/register/:step?', element: <RegisterPage /> },
+    ],
+  },
   {
     path: '/',
     element: <RequireAuth />,

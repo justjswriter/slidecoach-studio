@@ -55,6 +55,9 @@ export function createRegistry(users: User[], today = new Date()): RegistryTalk[
       targetMinutes: pick([7, 10, 15]),
       status,
       summary: `Доклад для события «${event}»: постановка задачи, метод, результаты и ограничения работы.`,
+      isOnline: false,
+      coauthors: [],
+      plan: [],
       rehearsals: rehearsalsFor(random, date),
       review:
         status === 'submitted'

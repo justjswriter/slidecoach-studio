@@ -34,7 +34,10 @@ export interface RegistryTalk extends RegistryRow {
   speakerId: string
   event: string
   targetMinutes: number
+  isOnline: boolean
   summary: string
+  coauthors: Array<{ fullName: string; organization: string }>
+  plan: Array<{ title: string; minutes: number }>
   rehearsals: RegistryRehearsal[]
   review: Review | null
 }

@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Link, Navigate, Outlet, useLocation, useOutletContext, type Location } from 'react-router'
 import { useAuth } from '@/features/auth'
 import { permissionLabels, roleLabels, type Permission } from '@/shared/access'
@@ -16,13 +17,18 @@ export function RequireAuth() {
   return <Outlet />
 }
 
-/** Страница входа доступна только гостю. После входа возвращает туда, куда человек шёл. */
+/** Вход и заявка доступны только гостю. После входа возвращает туда, куда человек шёл. */
 export function GuestOnly() {
   const { session } = useAuth()
-  const { state } = useLocation() as { state: { from?: Location } | null }
+  const { state } = useLocation() as { state: { from?: Partial<Location> } | null }
 
   if (session === 'checking') return null
-  return session === 'authenticated' ? <Navigate to={state?.from ?? '/'} replace /> : <Outlet />
+  if (session === 'authenticated') return <Navigate to={state?.from ?? '/'} replace />
+  return (
+    <Suspense fallback={<Skeletons />}>
+      <Outlet />
+    </Suspense>
+  )
 }
 
 /**

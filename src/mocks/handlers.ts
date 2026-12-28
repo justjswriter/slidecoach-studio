@@ -3,7 +3,8 @@ import type { Talk } from '@/features/talks'
 import type { Task } from '@/features/tasks'
 import { roles, type Role } from '@/shared/access'
 import { demoPassword } from '@/shared/config/demoAccounts'
-import { demoUserIds, mockDb, tokenOf, workspaceOf } from './db'
+import { applicationHandlers } from './applicationHandlers'
+import { demoUserIds, hashPassword, mockDb, tokenOf, workspaceOf } from './db'
 import { registryHandlers } from './registryHandlers'
 import { getRemarks } from './remarks'
 import { failure, secured } from './secured'
@@ -12,8 +13,11 @@ const authHandlers = [
   http.post('*/api/auth/login', async ({ request }) => {
     await delay()
     const { email, password } = (await request.json()) as { email: string; password: string }
-    const user = mockDb.read().users.find((item) => item.email === email)
-    if (!user || password !== demoPassword) return failure(401, 'Неверная почта или пароль')
+    const { users, passwordHashes } = mockDb.read()
+    const user = users.find((item) => item.email === email.trim().toLowerCase())
+    const hash = user && passwordHashes[user.id]
+    const isCorrect = hash ? hash === (await hashPassword(password)) : password === demoPassword
+    if (!user || !isCorrect) return failure(401, 'Неверная почта или пароль')
     return HttpResponse.json({ token: tokenOf(user.id), user })
   }),
 
@@ -90,4 +94,4 @@ const userHandlers = [
   })),
 ]
 
-export const handlers = [...authHandlers, ...workspaceHandlers, ...registryHandlers, ...userHandlers]
+export const handlers = [...authHandlers, ...applicationHandlers, ...workspaceHandlers, ...registryHandlers, ...userHandlers]

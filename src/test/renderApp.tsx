@@ -12,6 +12,11 @@ import { tokenStorage } from '@/shared/api/tokenStorage'
 export function renderApp(path: string, role: Role | null) {
   if (role) tokenStorage.set(tokenOf(demoUserIds[role]))
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(<App store={createApp()} router={router} />)
-  return { user: userEvent.setup(), router, address: () => router.state.location.pathname + router.state.location.search }
+  const { unmount } = render(<App store={createApp()} router={router} />)
+  return {
+    user: userEvent.setup(),
+    router,
+    unmount,
+    address: () => router.state.location.pathname + router.state.location.search,
+  }
 }

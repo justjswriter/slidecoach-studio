@@ -1,0 +1,52 @@
+.progress { margin-bottom: 20px; }
+.progress p { margin: 0 0 6px; font-size: 13px; color: var(--text-muted); }
+.progress progress { display: block; width: 100%; height: 6px; margin-bottom: 14px; border: 0; border-radius: 3px; overflow: hidden; background: var(--surface-muted); accent-color: var(--accent); appearance: none; }
+.progress progress::-webkit-progress-bar { background: var(--surface-muted); }
+.progress progress::-webkit-progress-value { background: var(--accent); transition: inline-size 0.2s; }
+.progress progress::-moz-progress-bar { background: var(--accent); }
+.progress ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.progress li { color: var(--text-muted); }
+.progress li[data-state='current'] { color: var(--text); font-weight: 600; }
+.progress li[data-state='done'] small { color: var(--good); }
+.progress li[data-state='invalid'] small { color: var(--critical); }
+.progress small { display: block; font-size: 13px; font-weight: 400; }
+
+.form { display: grid; gap: 18px; padding: 26px 28px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.form h2 { margin: 0; font-size: 20px; }
+.form h2:focus { outline: none; }
+.form p { margin: 0; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
+
+.note { margin: 16px 0 0; color: var(--text-muted); }
+.good { color: var(--good); }
+.over, .form .error { color: var(--critical); }
+.linkButton { margin-left: 6px; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+.item { display: grid; gap: 14px; margin: 0; padding: 16px 18px 18px; border: 1px solid var(--border); border-radius: 12px; }
+.item legend { padding: 0 6px; font-weight: 600; }
+.form > button, .item > button { justify-self: start; }
+
+.plan { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.planItem { display: grid; grid-template-columns: minmax(0, 1fr) 96px auto; gap: 12px; align-items: start; }
+.planActions { display: flex; gap: 6px; padding-top: 26px; }
+.planActions button { height: 40px; padding: 0 12px; }
+
+.summary { display: grid; gap: 14px; margin: 0; }
+.summary dt { font-size: 13px; color: var(--text-muted); }
+.summary dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.consent { display: flex; gap: 10px; align-items: start; cursor: pointer; }
+.consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; }
+.problems { padding: 14px 18px; border-radius: 10px; background: var(--critical-soft); }
+.problems ul { margin: 6px 0 0; padding-left: 20px; }
+
+@media (max-width: 700px) {
+  .form { padding: 20px 16px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .progress ol { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .progress li small { display: inline; margin-left: 8px; }
+  /* На телефоне будущие шаги скрыты: «Шаг 1 из 5» и полоса говорят то же самое. */
+  .progress li[data-state='ahead'] { display: none; }
+  .planItem { grid-template-columns: minmax(0, 1fr) 80px; padding-bottom: 14px; border-bottom: 1px solid var(--surface-muted); }
+  .planActions { grid-column: 1 / -1; padding: 0; }
+}

@@ -1,10 +1,13 @@
 export class HttpError extends Error {
   readonly status: number
+  /** Поле, из-за которого сервер отказал, если он его назвал. */
+  readonly field?: string
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, field?: string) {
     super(message)
     this.name = 'HttpError'
     this.status = status
+    this.field = field
   }
 }
 
@@ -39,11 +42,11 @@ export function createHttpClient({ baseUrl, getToken, onUnauthorized, onForbidde
     })
 
     if (!response.ok) {
-      const payload = (await response.json().catch(() => null)) as { message?: string } | null
+      const payload = (await response.json().catch(() => null)) as { message?: string; field?: string } | null
       // 401 при наличии токена означает, что сессия истекла, а не что введён неверный пароль.
       if (response.status === 401 && token) onUnauthorized()
       if (response.status === 403) onForbidden()
-      throw new HttpError(response.status, payload?.message ?? `Ошибка сервера (${response.status})`)
+      throw new HttpError(response.status, payload?.message ?? `Ошибка сервера (${response.status})`, payload?.field)
     }
 
     return (await response.json()) as T

@@ -4,9 +4,10 @@ import { hasPermission, type Permission } from '@/shared/access'
 import { storageKeys } from '@/shared/config/storageKeys'
 import { mockDb, tokenOf } from './db'
 
-export const failure = (status: number, message: string) => HttpResponse.json({ message }, { status })
+export const failure = (status: number, message: string, field?: string) =>
+  HttpResponse.json({ message, field }, { status })
 
-function areErrorsSimulated() {
+export function areErrorsSimulated() {
   const settings = JSON.parse(localStorage.getItem(storageKeys.settings) ?? '{}') as { simulateErrors?: boolean }
   return settings.simulateErrors === true
 }

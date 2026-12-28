@@ -21,8 +21,27 @@ export function TalkOverview() {
           <dt>Регламент</dt>
           <dd>{talk.targetMinutes} мин</dd>
         </div>
+        <div>
+          <dt>Формат</dt>
+          <dd>{talk.isOnline ? 'Онлайн' : 'Очно'}</dd>
+        </div>
       </dl>
       <p>{talk.summary}</p>
+      {talk.coauthors.length > 0 && (
+        <p>Соавторы: {talk.coauthors.map(({ fullName, organization }) => `${fullName} (${organization})`).join(', ')}</p>
+      )}
+      {talk.plan.length > 0 && (
+        <>
+          <h2>План</h2>
+          <ol>
+            {talk.plan.map(({ title, minutes }, index) => (
+              <li key={index}>
+                {title}, {minutes} мин
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
       <h2>Решение</h2>
       {talk.review ? (
         <p>

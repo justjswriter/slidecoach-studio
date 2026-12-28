@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { LoginContainer, type QuickAccount } from '@/features/auth'
 import { roleLabels, roles } from '@/shared/access'
 import { demoEmails, demoPassword } from '@/shared/config/demoAccounts'
@@ -15,6 +16,9 @@ export function LoginPage() {
         <h1>SlideCoach Studio</h1>
         <p>Подготовка выступлений и аналитика репетиций</p>
         <LoginContainer quickAccounts={quickAccounts} />
+        <p className={styles.hint}>
+          Выступаете впервые? <Link to="/register">Подать заявку на доклад</Link>
+        </p>
       </section>
     </main>
   )

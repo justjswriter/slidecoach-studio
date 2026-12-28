@@ -20,6 +20,8 @@ export interface MockDb {
   users: User[]
   workspaces: Record<string, Workspace>
   registry: RegistryTalk[]
+  /** Хеши паролей новых пользователей. Демо-записи входят с общим демо-паролем. */
+  passwordHashes: Record<string, string>
 }
 
 /** У настоящего сервера токен случайный и с ограниченным сроком, здесь он просто указывает на пользователя. */
@@ -97,11 +99,17 @@ const createDemoWorkspace = (): Workspace => ({
 
 export function createSeed(): MockDb {
   const users = createUsers()
-  return { users, workspaces: { [demoUserIds.user]: createDemoWorkspace() }, registry: createRegistry(users) }
+  return { users, workspaces: { [demoUserIds.user]: createDemoWorkspace() }, registry: createRegistry(users), passwordHashes: {} }
 }
 
 export function workspaceOf(db: MockDb, userId: string): Workspace {
   return (db.workspaces[userId] ??= { talks: [], tasks: [], rehearsals: [] })
+}
+
+/** Mock-сервер не хранит пароль открытым текстом. Настоящий сервер возьмёт медленный хеш с солью, например Argon2. */
+export async function hashPassword(password: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password))
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
 }
 
 /** «База» mock-сервера хранится в localStorage, поэтому изменения переживают перезагрузку страницы. */

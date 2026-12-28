@@ -15,6 +15,7 @@ export const useAppDispatch = useDispatch.withTypes<AppDispatch>()
 export interface ApiFailure {
   status: number
   message: string
+  field?: string
 }
 
 export const createAppAsyncThunk = createAsyncThunk.withTypes<{
