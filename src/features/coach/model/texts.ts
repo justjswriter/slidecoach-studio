@@ -98,6 +98,17 @@ const stepTexts: Record<string, string> = {
 }
 export const stepText = (step: string) => stepTexts[step] ?? step
 
+/** Почему не включились микрофон или камера и что сделать. Камера необязательна, без неё репетиция работает. */
+export function captureErrorText(error: unknown, useCamera: boolean) {
+  const device = useCamera ? 'микрофон или камера' : 'микрофон'
+  const withoutCamera = useCamera ? ' Можно продолжить без камеры: снимите галочку «Камера».' : ''
+  const name = error instanceof Error ? error.name : ''
+  if (name === 'NotAllowedError') return `Браузер не разрешил доступ: ${device}. Разрешите его в адресной строке и начните ещё раз.`
+  if (name === 'NotFoundError') return `Не найдено устройство: ${device}. Подключите его и начните ещё раз.${withoutCamera}`
+  if (name === 'NotReadableError') return `Не отвечает ${device}: возможно, устройство занято другой программой, например Zoom.${withoutCamera}`
+  return `Не удалось включить ${device}. Начните ещё раз.${withoutCamera}`
+}
+
 /** Дробные числа по-русски: с запятой. */
 export const formatNumber = (value: number, digits = 1) =>
   value.toLocaleString('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits })

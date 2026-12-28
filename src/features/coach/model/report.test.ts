@@ -1,7 +1,7 @@
 import { imageQuality, yawFromMatrix } from './faceTracker'
 import { abstentionRows, groupReport } from './report'
 import { isSampleSession } from './sessions'
-import { plural, reasonText } from './texts'
+import { captureErrorText, plural, reasonText } from './texts'
 import type { Report } from './types'
 
 const report = {
@@ -39,6 +39,21 @@ describe('отчёт системы', () => {
     expect(plural(1, ['слайд', 'слайда', 'слайдов'])).toBe('1 слайд')
     expect(plural(3, ['слайд', 'слайда', 'слайдов'])).toBe('3 слайда')
     expect(plural(11, ['слайд', 'слайда', 'слайдов'])).toBe('11 слайдов')
+  })
+})
+
+describe('микрофон и камера не включились', () => {
+  const problem = (name: string) => Object.assign(new Error('system text'), { name })
+
+  it('объясняет причину и что сделать, без текста браузера', () => {
+    expect(captureErrorText(problem('NotAllowedError'), true)).toContain('Разрешите его в адресной строке')
+    expect(captureErrorText(problem('NotReadableError'), false)).toContain('занято другой программой')
+    expect(captureErrorText(problem('UnknownError'), true)).not.toContain('system text')
+  })
+
+  it('предлагает продолжить без камеры, только если камера была включена', () => {
+    expect(captureErrorText(problem('NotFoundError'), true)).toContain('снимите галочку «Камера»')
+    expect(captureErrorText(problem('NotFoundError'), false)).not.toContain('Камера')
   })
 })
 

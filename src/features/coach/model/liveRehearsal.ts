@@ -1,5 +1,6 @@
 import { coachApi, liveSocketUrl } from '../api/coachApi'
 import { startFaceTracker, type FaceFrame, type FaceTracker } from './faceTracker'
+import { captureErrorText } from './texts'
 import type { CueEvent } from './types'
 
 /** Звук идёт на сервер как 16-битный PCM 16 кГц пакетами по 250 мс. Число отправленных отсчётов — общие часы сессии. */
@@ -133,7 +134,7 @@ export class LiveRehearsal {
         video: useCamera,
       })
     } catch (error) {
-      return this.fail(`Нет доступа к микрофону${useCamera ? ' или камере' : ''}: ${messageOf(error)}`)
+      return this.fail(captureErrorText(error, useCamera))
     }
     if (epoch !== this.epoch) return this.releaseCapture()
 
@@ -339,4 +340,3 @@ export class LiveRehearsal {
   }
 }
 
-const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))

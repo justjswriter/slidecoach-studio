@@ -59,7 +59,7 @@ function RehearsalStage({ session, onFinished }: { session: SessionDetail; onFin
     <>
       <PageHeader
         title={session.meta.title}
-        description="Листайте слайды стрелками ← → или пробелом. Подсказка появляется не чаще раза в 30 секунд и только в паузе."
+        description="Листайте слайды стрелками ← → или пробелом. Подсказка появляется не чаще раза в 30 секунд: в паузе или при смене слайда."
         action={<span className={styles.clock}>{formatClock(state.seconds)}</span>}
       />
       <SessionTabs sessionId={session.id} />
