@@ -1,0 +1,5 @@
+export { coachPaths } from './model/paths'
+export { CoachSessionsContainer } from './ui/CoachSessionsContainer'
+export { RehearsalContainer } from './ui/RehearsalContainer'
+export { ReportContainer } from './ui/ReportContainer'
+export { SlideSetupContainer } from './ui/SlideSetupContainer'

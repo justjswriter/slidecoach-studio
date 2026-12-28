@@ -11,7 +11,7 @@ export const roleLabels: Record<Role, string> = {
 }
 
 export const permissionLabels: Record<Permission, string> = {
-  'workspace:use': 'Личная подготовка: аналитика, выступления, задачи, журнал',
+  'workspace:use': 'Личная подготовка: репетиции, аналитика, выступления, задачи, журнал',
   'registry:read': 'Реестр докладов: просмотр',
   'registry:review': 'Реестр докладов: решение о допуске',
   'users:manage': 'Пользователи: просмотр и смена ролей',
