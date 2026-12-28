@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 978" width="1180" height="978" font-family="Arial, Helvetica, sans-serif"><title>Маршруты SlideCoach Studio</title><rect width="100%" height="100%" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1024" width="1180" height="1024" font-family="Arial, Helvetica, sans-serif"><title>Маршруты SlideCoach Studio</title><rect width="100%" height="100%" fill="#fff"/>
 <text x="20" y="34" font-size="20" font-weight="700" fill="#17202e">Маршруты и доступ</text>
 <text x="870" y="66" font-size="14" text-anchor="middle" font-weight="700" fill="#17202e">Докладчик</text>
 <text x="985" y="66" font-size="14" text-anchor="middle" font-weight="700" fill="#17202e">Руководитель</text>
@@ -12,22 +12,24 @@
 <rect x="10" y="638" width="1160" height="46" fill="#f7f9fc"/>
 <rect x="10" y="730" width="1160" height="46" fill="#f7f9fc"/>
 <rect x="10" y="822" width="1160" height="46" fill="#f7f9fc"/>
-<path d="M38 172V201.0H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M38 172V247.0H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M82 264V293.0H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M38 172V339.0H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M82 356V385.0H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M82 356V431.0H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M126 448V477.0H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M126 448V523.0H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M126 448V569.0H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M170 586V615.0H196" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M38 172V661.0H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M82 678V707.0H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M126 724V753.0H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M126 724V799.0H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M38 172V845.0H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
-<path d="M38 172V891.0H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<rect x="10" y="914" width="1160" height="46" fill="#f7f9fc"/>
+<path d="M38 172V201H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M38 172V247H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M82 264V339H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M82 264V293H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M38 172V385H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M82 402V431H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M82 402V477H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M126 494V523H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M126 494V569H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M126 494V615H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M170 632V661H196" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M38 172V707H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M82 724V753H108" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M126 770V799H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M126 770V845H152" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M38 172V891H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
+<path d="M38 172V937H64" fill="none" stroke="#aab4c4" stroke-width="1.5"/>
 <rect x="20" y="92" width="72" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
 <text x="31" y="114" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="50" lengthAdjust="spacingAndGlyphs">/login</text>
 <text x="104" y="114" font-size="14.5" fill="#56627a"><tspan font-weight="700" fill="#b5651d">GuestOnly</tspan> · страница входа, после входа возвращает на исходный адрес</text>
@@ -35,94 +37,100 @@
 <rect x="20" y="138" width="44" height="34" rx="7" fill="#e2eefc" stroke="#1b64be" stroke-width="1.5"/>
 <text x="31" y="160" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e">/</text>
 <text x="76" y="160" font-size="14.5" fill="#56627a"><tspan font-weight="700" fill="#b5651d">RequireAuth</tspan> · AppLayout: меню и область страницы</text>
-<circle cx="870" cy="155.0" r="8" fill="#006c10"/><path d="M866 155l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="985" cy="155.0" r="8" fill="#006c10"/><path d="M981 155l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="1106" cy="155.0" r="8" fill="#006c10"/><path d="M1102 155l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="870" cy="155" r="8" fill="#006c10"/><path d="M866 155l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="985" cy="155" r="8" fill="#006c10"/><path d="M981 155l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="155" r="8" fill="#006c10"/><path d="M1102 155l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
 <rect x="64" y="184" width="80" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
 <text x="75" y="206" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="58" lengthAdjust="spacingAndGlyphs">(index)</text>
 <text x="156" y="206" font-size="14.5" fill="#56627a">своя главная: /dashboard, /registry или /users</text>
-<circle cx="870" cy="201.0" r="8" fill="#006c10"/><path d="M866 201l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="985" cy="201.0" r="8" fill="#006c10"/><path d="M981 201l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="1106" cy="201.0" r="8" fill="#006c10"/><path d="M1102 201l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="870" cy="201" r="8" fill="#006c10"/><path d="M866 201l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="985" cy="201" r="8" fill="#006c10"/><path d="M981 201l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="201" r="8" fill="#006c10"/><path d="M1102 201l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
 <rect x="64" y="230" width="180" height="34" rx="7" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/>
 <text x="75" y="252" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="158" lengthAdjust="spacingAndGlyphs">право workspace:use</text>
 <text x="256" y="252" font-size="14.5" fill="#56627a">RequirePermission</text>
 <rect x="108" y="276" width="321" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
 <text x="119" y="298" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="299" lengthAdjust="spacingAndGlyphs">/dashboard&#160;&#160;/talks&#160;&#160;/tasks&#160;&#160;/journal</text>
 <text x="441" y="298" font-size="14.5" fill="#56627a">личная подготовка</text>
-<circle cx="870" cy="293.0" r="8" fill="#006c10"/><path d="M866 293l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="870" cy="293" r="8" fill="#006c10"/><path d="M866 293l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
 <path d="M979 293h12" stroke="#aab4c4" stroke-width="2"/>
 <path d="M1100 293h12" stroke="#aab4c4" stroke-width="2"/>
-<rect x="64" y="322" width="180" height="34" rx="7" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="75" y="344" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="158" lengthAdjust="spacingAndGlyphs">право registry:read</text>
-<text x="256" y="344" font-size="14.5" fill="#56627a">RequirePermission</text>
-<rect x="108" y="368" width="379" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
-<text x="119" y="390" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="357" lengthAdjust="spacingAndGlyphs">/registry?q&amp;status&amp;department&amp;sort&amp;dir&amp;page</text>
-<text x="499" y="390" font-size="14.5" fill="#56627a">список, фильтры в адресе</text>
-<circle cx="870" cy="385.0" r="8" fill="#006c10"/><path d="M866 385l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="985" cy="385.0" r="8" fill="#006c10"/><path d="M981 385l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="1106" cy="385.0" r="8" fill="#006c10"/><path d="M1102 385l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="108" y="414" width="163" height="34" rx="7" fill="#e2eefc" stroke="#1b64be" stroke-width="1.5"/>
-<text x="119" y="436" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="141" lengthAdjust="spacingAndGlyphs">/registry/:talkId</text>
-<text x="283" y="436" font-size="14.5" fill="#56627a">TalkLayout: загружает доклад, рисует вкладки</text>
-<circle cx="870" cy="431.0" r="8" fill="#006c10"/><path d="M866 431l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="985" cy="431.0" r="8" fill="#006c10"/><path d="M981 431l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="1106" cy="431.0" r="8" fill="#006c10"/><path d="M1102 431l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="152" y="460" width="80" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
-<text x="163" y="482" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="58" lengthAdjust="spacingAndGlyphs">(index)</text>
-<text x="244" y="482" font-size="14.5" fill="#56627a">о докладе</text>
-<circle cx="870" cy="477.0" r="8" fill="#006c10"/><path d="M866 477l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="985" cy="477.0" r="8" fill="#006c10"/><path d="M981 477l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="1106" cy="477.0" r="8" fill="#006c10"/><path d="M1102 477l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="152" y="506" width="105" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
-<text x="163" y="528" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="83" lengthAdjust="spacingAndGlyphs">rehearsals</text>
-<text x="269" y="528" font-size="14.5" fill="#56627a">репетиции</text>
-<circle cx="870" cy="523.0" r="8" fill="#006c10"/><path d="M866 523l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="985" cy="523.0" r="8" fill="#006c10"/><path d="M981 523l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="1106" cy="523.0" r="8" fill="#006c10"/><path d="M1102 523l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="152" y="552" width="196" height="34" rx="7" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="163" y="574" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="174" lengthAdjust="spacingAndGlyphs">право registry:review</text>
-<text x="360" y="574" font-size="14.5" fill="#56627a">RequirePermission</text>
-<rect x="196" y="598" width="72" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
-<text x="207" y="620" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="50" lengthAdjust="spacingAndGlyphs">review</text>
-<text x="280" y="620" font-size="14.5" fill="#56627a">решение о допуске</text>
-<path d="M864 615h12" stroke="#aab4c4" stroke-width="2"/>
-<circle cx="985" cy="615.0" r="8" fill="#006c10"/><path d="M981 615l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<path d="M1100 615h12" stroke="#aab4c4" stroke-width="2"/>
-<rect x="64" y="644" width="171" height="34" rx="7" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="75" y="666" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="149" lengthAdjust="spacingAndGlyphs">право users:manage</text>
-<text x="247" y="666" font-size="14.5" fill="#56627a">RequirePermission</text>
-<rect x="108" y="690" width="113" height="34" rx="7" fill="#e2eefc" stroke="#1b64be" stroke-width="1.5"/>
-<text x="119" y="712" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="91" lengthAdjust="spacingAndGlyphs">/users?role</text>
-<text x="233" y="712" font-size="14.5" fill="#56627a">UsersLayout: список слева, карточка справа</text>
-<path d="M864 707h12" stroke="#aab4c4" stroke-width="2"/>
-<path d="M979 707h12" stroke="#aab4c4" stroke-width="2"/>
-<circle cx="1106" cy="707.0" r="8" fill="#006c10"/><path d="M1102 707l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="152" y="736" width="80" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
-<text x="163" y="758" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="58" lengthAdjust="spacingAndGlyphs">(index)</text>
-<text x="244" y="758" font-size="14.5" fill="#56627a">таблица ролей и прав</text>
+<rect x="108" y="322" width="347" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="119" y="344" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="325" lengthAdjust="spacingAndGlyphs">/coach/:sessionId/setup|rehearse|report</text>
+<text x="467" y="344" font-size="14.5" fill="#56627a">репетиция с камерой и микрофоном</text>
+<circle cx="870" cy="339" r="8" fill="#006c10"/><path d="M866 339l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M979 339h12" stroke="#aab4c4" stroke-width="2"/>
+<path d="M1100 339h12" stroke="#aab4c4" stroke-width="2"/>
+<rect x="64" y="368" width="180" height="34" rx="7" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="75" y="390" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="158" lengthAdjust="spacingAndGlyphs">право registry:read</text>
+<text x="256" y="390" font-size="14.5" fill="#56627a">RequirePermission</text>
+<rect x="108" y="414" width="379" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="119" y="436" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="357" lengthAdjust="spacingAndGlyphs">/registry?q&amp;status&amp;department&amp;sort&amp;dir&amp;page</text>
+<text x="499" y="436" font-size="14.5" fill="#56627a">список, фильтры в адресе</text>
+<circle cx="870" cy="431" r="8" fill="#006c10"/><path d="M866 431l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="985" cy="431" r="8" fill="#006c10"/><path d="M981 431l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="431" r="8" fill="#006c10"/><path d="M1102 431l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="108" y="460" width="163" height="34" rx="7" fill="#e2eefc" stroke="#1b64be" stroke-width="1.5"/>
+<text x="119" y="482" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="141" lengthAdjust="spacingAndGlyphs">/registry/:talkId</text>
+<text x="283" y="482" font-size="14.5" fill="#56627a">TalkLayout: загружает доклад, рисует вкладки</text>
+<circle cx="870" cy="477" r="8" fill="#006c10"/><path d="M866 477l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="985" cy="477" r="8" fill="#006c10"/><path d="M981 477l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="477" r="8" fill="#006c10"/><path d="M1102 477l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="152" y="506" width="80" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="163" y="528" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="58" lengthAdjust="spacingAndGlyphs">(index)</text>
+<text x="244" y="528" font-size="14.5" fill="#56627a">о докладе</text>
+<circle cx="870" cy="523" r="8" fill="#006c10"/><path d="M866 523l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="985" cy="523" r="8" fill="#006c10"/><path d="M981 523l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="523" r="8" fill="#006c10"/><path d="M1102 523l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="152" y="552" width="105" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="163" y="574" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="83" lengthAdjust="spacingAndGlyphs">rehearsals</text>
+<text x="269" y="574" font-size="14.5" fill="#56627a">репетиции</text>
+<circle cx="870" cy="569" r="8" fill="#006c10"/><path d="M866 569l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="985" cy="569" r="8" fill="#006c10"/><path d="M981 569l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="569" r="8" fill="#006c10"/><path d="M1102 569l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="152" y="598" width="196" height="34" rx="7" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="163" y="620" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="174" lengthAdjust="spacingAndGlyphs">право registry:review</text>
+<text x="360" y="620" font-size="14.5" fill="#56627a">RequirePermission</text>
+<rect x="196" y="644" width="72" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="207" y="666" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="50" lengthAdjust="spacingAndGlyphs">review</text>
+<text x="280" y="666" font-size="14.5" fill="#56627a">решение о допуске</text>
+<path d="M864 661h12" stroke="#aab4c4" stroke-width="2"/>
+<circle cx="985" cy="661" r="8" fill="#006c10"/><path d="M981 661l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M1100 661h12" stroke="#aab4c4" stroke-width="2"/>
+<rect x="64" y="690" width="171" height="34" rx="7" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="75" y="712" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="149" lengthAdjust="spacingAndGlyphs">право users:manage</text>
+<text x="247" y="712" font-size="14.5" fill="#56627a">RequirePermission</text>
+<rect x="108" y="736" width="113" height="34" rx="7" fill="#e2eefc" stroke="#1b64be" stroke-width="1.5"/>
+<text x="119" y="758" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="91" lengthAdjust="spacingAndGlyphs">/users?role</text>
+<text x="233" y="758" font-size="14.5" fill="#56627a">UsersLayout: список слева, карточка справа</text>
 <path d="M864 753h12" stroke="#aab4c4" stroke-width="2"/>
 <path d="M979 753h12" stroke="#aab4c4" stroke-width="2"/>
-<circle cx="1106" cy="753.0" r="8" fill="#006c10"/><path d="M1102 753l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="753" r="8" fill="#006c10"/><path d="M1102 753l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
 <rect x="152" y="782" width="80" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
-<text x="163" y="804" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="58" lengthAdjust="spacingAndGlyphs">:userId</text>
-<text x="244" y="804" font-size="14.5" fill="#56627a">карточка и смена роли</text>
+<text x="163" y="804" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="58" lengthAdjust="spacingAndGlyphs">(index)</text>
+<text x="244" y="804" font-size="14.5" fill="#56627a">таблица ролей и прав</text>
 <path d="M864 799h12" stroke="#aab4c4" stroke-width="2"/>
 <path d="M979 799h12" stroke="#aab4c4" stroke-width="2"/>
-<circle cx="1106" cy="799.0" r="8" fill="#006c10"/><path d="M1102 799l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="64" y="828" width="97" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
-<text x="75" y="850" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="75" lengthAdjust="spacingAndGlyphs">/settings</text>
-<text x="173" y="850" font-size="14.5" fill="#56627a">профиль и настройки</text>
-<circle cx="870" cy="845.0" r="8" fill="#006c10"/><path d="M866 845l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="985" cy="845.0" r="8" fill="#006c10"/><path d="M981 845l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="1106" cy="845.0" r="8" fill="#006c10"/><path d="M1102 845l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="64" y="874" width="44" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
-<text x="75" y="896" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e">*</text>
-<text x="120" y="896" font-size="14.5" fill="#56627a">страница не найдена</text>
-<circle cx="870" cy="891.0" r="8" fill="#006c10"/><path d="M866 891l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="985" cy="891.0" r="8" fill="#006c10"/><path d="M981 891l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="1106" cy="891.0" r="8" fill="#006c10"/><path d="M1102 891l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="20" y="944" width="26" height="18" rx="4" fill="#e2eefc" stroke="#1b64be" stroke-width="1.5"/><text x="54" y="958" font-size="14" fill="#56627a">общий макет (Outlet)</text>
-<rect x="236.0" y="944" width="26" height="18" rx="4" fill="#fff" stroke="#1b64be" stroke-width="1.5"/><text x="270.0" y="958" font-size="14" fill="#56627a">страница или вкладка</text>
-<rect x="452.0" y="944" width="26" height="18" rx="4" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/><text x="486.0" y="958" font-size="14" fill="#56627a">проверка права</text>
-<text x="622.4" y="958" font-size="14" fill="#56627a">Код закрытых страниц загружается после проверки права.</text></svg>
+<circle cx="1106" cy="799" r="8" fill="#006c10"/><path d="M1102 799l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="152" y="828" width="80" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="163" y="850" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="58" lengthAdjust="spacingAndGlyphs">:userId</text>
+<text x="244" y="850" font-size="14.5" fill="#56627a">карточка и смена роли</text>
+<path d="M864 845h12" stroke="#aab4c4" stroke-width="2"/>
+<path d="M979 845h12" stroke="#aab4c4" stroke-width="2"/>
+<circle cx="1106" cy="845" r="8" fill="#006c10"/><path d="M1102 845l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="64" y="874" width="97" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="75" y="896" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e" textLength="75" lengthAdjust="spacingAndGlyphs">/settings</text>
+<text x="173" y="896" font-size="14.5" fill="#56627a">профиль и настройки</text>
+<circle cx="870" cy="891" r="8" fill="#006c10"/><path d="M866 891l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="985" cy="891" r="8" fill="#006c10"/><path d="M981 891l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="891" r="8" fill="#006c10"/><path d="M1102 891l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="64" y="920" width="44" height="34" rx="7" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="75" y="942" font-size="14" font-weight="700" font-family="Menlo, Consolas, monospace" fill="#17202e">*</text>
+<text x="120" y="942" font-size="14.5" fill="#56627a">страница не найдена</text>
+<circle cx="870" cy="937" r="8" fill="#006c10"/><path d="M866 937l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="985" cy="937" r="8" fill="#006c10"/><path d="M981 937l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="1106" cy="937" r="8" fill="#006c10"/><path d="M1102 937l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="20" y="990" width="26" height="18" rx="4" fill="#e2eefc" stroke="#1b64be" stroke-width="1.5"/><text x="54" y="1004" font-size="14" fill="#56627a">общий макет (Outlet)</text>
+<rect x="236.0" y="990" width="26" height="18" rx="4" fill="#fff" stroke="#1b64be" stroke-width="1.5"/><text x="270.0" y="1004" font-size="14" fill="#56627a">страница или вкладка</text>
+<rect x="452.0" y="990" width="26" height="18" rx="4" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="5 3"/><text x="486.0" y="1004" font-size="14" fill="#56627a">проверка права</text>
+<text x="622.4" y="1004" font-size="14" fill="#56627a">Код закрытых страниц загружается после проверки права.</text></svg>

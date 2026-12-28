@@ -13,6 +13,11 @@ const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((m) => ({ 
 const TalksPage = lazy(() => import('@/pages/TalksPage').then((m) => ({ default: m.TalksPage })))
 const TasksPage = lazy(() => import('@/pages/TasksPage').then((m) => ({ default: m.TasksPage })))
 const JournalPage = lazy(() => import('@/pages/JournalPage').then((m) => ({ default: m.JournalPage })))
+const coachPages = () => import('@/pages/CoachPages')
+const CoachSessionsPage = lazy(() => coachPages().then((m) => ({ default: m.CoachSessionsPage })))
+const CoachSetupPage = lazy(() => coachPages().then((m) => ({ default: m.CoachSetupPage })))
+const CoachRehearsalPage = lazy(() => coachPages().then((m) => ({ default: m.CoachRehearsalPage })))
+const CoachReportPage = lazy(() => coachPages().then((m) => ({ default: m.CoachReportPage })))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })))
 const RegistryPage = lazy(() => import('@/pages/RegistryPage').then((m) => ({ default: m.RegistryPage })))
 const RegistryTalkPage = lazy(() => import('@/pages/RegistryTalkPage').then((m) => ({ default: m.RegistryTalkPage })))
@@ -61,6 +66,15 @@ export const routes: RouteObject[] = [
                   { path: 'talks', element: <TalksPage /> },
                   { path: 'tasks', element: <TasksPage /> },
                   { path: 'journal', element: <JournalPage /> },
+                  {
+                    path: 'coach',
+                    children: [
+                      { index: true, element: <CoachSessionsPage /> },
+                      { path: ':sessionId/setup', element: <CoachSetupPage /> },
+                      { path: ':sessionId/rehearse', element: <CoachRehearsalPage /> },
+                      { path: ':sessionId/report', element: <CoachReportPage /> },
+                    ],
+                  },
                 ],
               },
               {
