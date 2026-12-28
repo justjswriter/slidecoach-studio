@@ -18,9 +18,10 @@ interface HttpClientOptions {
   baseUrl: string
   getToken: () => string | null
   onUnauthorized: () => void
+  onForbidden: () => void
 }
 
-export function createHttpClient({ baseUrl, getToken, onUnauthorized }: HttpClientOptions): HttpClient {
+export function createHttpClient({ baseUrl, getToken, onUnauthorized, onForbidden }: HttpClientOptions): HttpClient {
   async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
     const token = getToken()
     const headers: Record<string, string> = { Accept: 'application/json' }
@@ -41,6 +42,7 @@ export function createHttpClient({ baseUrl, getToken, onUnauthorized }: HttpClie
       const payload = (await response.json().catch(() => null)) as { message?: string } | null
       // 401 при наличии токена означает, что сессия истекла, а не что введён неверный пароль.
       if (response.status === 401 && token) onUnauthorized()
+      if (response.status === 403) onForbidden()
       throw new HttpError(response.status, payload?.message ?? `Ошибка сервера (${response.status})`)
     }
 

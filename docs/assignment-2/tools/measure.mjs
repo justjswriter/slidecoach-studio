@@ -38,7 +38,7 @@ try {
   const scripts = [...net.values()].filter((n) => n.type === 'Script')
   res.loginJs = { files: scripts.map((s) => s.url.split('/').pop()), kb: r1(scripts.reduce((a, s) => a + (s.bytes ?? 0), 0) / 1024) }
   await cmd('Network.setCacheDisabled', { cacheDisabled: false })
-  await js(`localStorage.setItem('slidecoach.token', 'demo-token')`)
+  await js(`localStorage.setItem('slidecoach.token', 'token-u1')`)
 
   // 2. Открытие журнала, 5 раз (CPU ×4)
   await cmd('Emulation.setCPUThrottlingRate', { rate: 4 })

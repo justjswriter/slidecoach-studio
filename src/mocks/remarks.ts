@@ -1,5 +1,6 @@
 import type { Remark, RemarkType, Severity } from '@/features/journal'
 import { addDays, toIsoDate } from '@/shared/lib/dates'
+import { seededRandom } from './seededRandom'
 
 const talks = [
   'Предзащита диссертации',
@@ -25,17 +26,6 @@ const ranges: Record<RemarkType, [number, number, number]> = {
   contentGap: [1, 3, 1],
 }
 const types = Object.keys(ranges) as RemarkType[]
-
-/** Генератор с постоянным зерном: при каждом запуске получаются одни и те же записи. */
-function seededRandom(seed: number) {
-  let state = seed
-  return () => {
-    state = (state + 0x6d2b79f5) | 0
-    let t = Math.imul(state ^ (state >>> 15), 1 | state)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
 
 export function createRemarks(count: number, today = new Date()): Remark[] {
   const random = seededRandom(2026)

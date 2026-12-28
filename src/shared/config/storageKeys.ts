@@ -1,5 +1,6 @@
 export const storageKeys = {
   token: 'slidecoach.token',
   settings: 'slidecoach.settings',
-  mockDb: 'slidecoach.mock-db',
+  /** Номер в ключе меняется вместе со структурой демо-данных: старые данные просто не читаются. */
+  mockDb: 'slidecoach.mock-db.v3',
 } as const

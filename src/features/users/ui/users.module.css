@@ -1,0 +1,22 @@
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+.list { display: grid; gap: 4px; margin-top: 12px; }
+.list a { padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; }
+.list a:hover { background: var(--surface-muted); }
+.list a[aria-current='page'] { border-color: var(--accent); background: var(--accent-soft); }
+.list small { display: block; color: var(--text-muted); }
+.panel { display: grid; gap: 16px; justify-items: start; margin: 0; padding: 22px 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.panel h2, .panel p { margin: 0; }
+.panel h2 { font-size: 18px; }
+.hint { font-size: 13px; color: var(--text-muted); }
+.error { color: var(--critical); }
+.tableWrap { width: 100%; overflow-x: auto; }
+.tableWrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tableWrap th, .tableWrap td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--surface-muted); }
+.tableWrap thead th { font-size: 13px; color: var(--text-muted); border-color: var(--border); }
+.tableWrap tbody th { font-weight: 400; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  /* На телефоне выбранная карточка стоит над списком, иначе её не видно без прокрутки. */
+  .layout > :last-child { order: -1; }
+}

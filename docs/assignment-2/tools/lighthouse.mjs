@@ -18,7 +18,7 @@ const result = { label }
 for (const [name, path, auth] of [['login', '/login', false], ['journal', '/journal', true]]) {
   const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--no-first-run'] })
   try {
-    await cdpEval(chrome.port, auth ? `localStorage.setItem('slidecoach.token','demo-token')` : `localStorage.clear()`, base + path)
+    await cdpEval(chrome.port, auth ? `localStorage.setItem('slidecoach.token','token-u1')` : `localStorage.clear()`, base + path)
     const runs = []
     for (let i = 0; i < 3; i++) {
       const r = await lighthouse(base + path, { port: chrome.port, output: i === 0 ? 'html' : 'json', onlyCategories: ['performance'], disableStorageReset: true, logLevel: 'error' })

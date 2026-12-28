@@ -1,5 +1,5 @@
-export { authSlice, restoreSession, sessionEnded, updateProfile } from './model/authSlice'
-export type { User } from './model/types'
+export { authSlice, refreshUser, restoreSession, sessionEnded, updateProfile } from './model/authSlice'
+export type { Credentials, User } from './model/types'
 export { useAuth } from './model/useAuth'
-export { LoginContainer } from './ui/LoginContainer'
+export { LoginContainer, type QuickAccount } from './ui/LoginContainer'
 export { ProfileContainer } from './ui/ProfileContainer'

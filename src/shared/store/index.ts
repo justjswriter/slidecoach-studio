@@ -11,7 +11,14 @@ export type AppDispatch = ThunkDispatch<unknown, ThunkExtra, UnknownAction>
 
 export const useAppDispatch = useDispatch.withTypes<AppDispatch>()
 
+/** Ошибка сервера вместе с кодом ответа: странице нужно отличать 403 и 404 от сбоя. */
+export interface ApiFailure {
+  status: number
+  message: string
+}
+
 export const createAppAsyncThunk = createAsyncThunk.withTypes<{
   dispatch: AppDispatch
   extra: ThunkExtra
+  rejectValue: ApiFailure
 }>()

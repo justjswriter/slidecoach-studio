@@ -1,21 +1,15 @@
 import { Suspense } from 'react'
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, ScrollRestoration } from 'react-router'
 import { useAuth } from '@/features/auth'
 import { NotificationBell, Toaster } from '@/features/notifications'
 import { useSettings } from '@/features/settings'
+import { roleLabels } from '@/shared/access'
 import { Button, Skeletons } from '@/shared/ui'
 import styles from './AppLayout.module.css'
-
-const links = [
-  { to: '/', label: 'Аналитика' },
-  { to: '/talks', label: 'Выступления' },
-  { to: '/tasks', label: 'Задачи' },
-  { to: '/journal', label: 'Журнал замечаний' },
-  { to: '/settings', label: 'Профиль и настройки' },
-]
+import { navigation } from './navigation'
 
 export function AppLayout() {
-  const { user, signOut } = useAuth()
+  const { user, signOut, can } = useAuth()
   const { settings } = useSettings()
 
   return (
@@ -23,17 +17,19 @@ export function AppLayout() {
       <aside className={styles.sidebar}>
         <strong className={styles.brand}>SlideCoach Studio</strong>
         <nav aria-label="Основная навигация">
-          {links.map(({ to, label }) => (
-            <NavLink key={to} to={to} end={to === '/'}>
-              {label}
-            </NavLink>
-          ))}
+          {navigation
+            .filter(({ permission }) => !permission || can(permission))
+            .map(({ to, label }) => (
+              <NavLink key={to} to={to}>
+                {label}
+              </NavLink>
+            ))}
         </nav>
         <div className={styles.footer}>
           <NotificationBell />
           <p>
             {user?.name}
-            <small>{user?.role}</small>
+            <small>{user && roleLabels[user.role]}</small>
           </p>
           <Button variant="secondary" onClick={signOut}>
             Выйти
@@ -47,6 +43,8 @@ export function AppLayout() {
         </Suspense>
       </main>
       {settings.showToasts && <Toaster />}
+      {/* При возврате «Назад» список открывается на том же месте прокрутки. */}
+      <ScrollRestoration />
     </div>
   )
 }

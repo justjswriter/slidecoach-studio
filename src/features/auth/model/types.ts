@@ -1,8 +1,12 @@
+import type { Role } from '@/shared/access'
+
 export interface User {
   id: string
   name: string
   email: string
-  role: string
+  position: string
+  department: string
+  role: Role
 }
 
 export interface Credentials {
@@ -10,4 +14,5 @@ export interface Credentials {
   password: string
 }
 
-export type ProfileChanges = Pick<User, 'name' | 'role'>
+/** Роли здесь нет намеренно: её меняет только администратор. */
+export type ProfileChanges = Pick<User, 'name' | 'position'>

@@ -1,18 +1,30 @@
 import type { User } from '@/features/auth'
 import type { Rehearsal } from '@/features/analytics'
+import type { RegistryTalk } from '@/features/registry'
 import type { Talk } from '@/features/talks'
 import type { Task } from '@/features/tasks'
+import type { Role } from '@/shared/access'
+import { demoEmails } from '@/shared/config/demoAccounts'
 import { storageKeys } from '@/shared/config/storageKeys'
 import { addDays, toIsoDate } from '@/shared/lib/dates'
+import { createRegistry } from './registrySeed'
 
-export interface MockDb {
-  user: User
+/** Личные данные подготовки: у каждого пользователя свои. */
+export interface Workspace {
   talks: Talk[]
   tasks: Task[]
   rehearsals: Rehearsal[]
 }
 
-export const demoCredentials = { email: 'demo@slidecoach.test', password: 'demo1234', token: 'demo-token' }
+export interface MockDb {
+  users: User[]
+  workspaces: Record<string, Workspace>
+  registry: RegistryTalk[]
+}
+
+/** У настоящего сервера токен случайный и с ограниченным сроком, здесь он просто указывает на пользователя. */
+export const tokenOf = (userId: string) => `token-${userId}`
+export const demoUserIds: Record<Role, string> = { user: 'u1', manager: 'u2', admin: 'u3' }
 
 const day = (offset: number) => toIsoDate(addDays(new Date(), offset))
 
@@ -30,9 +42,31 @@ const rehearsal = (
   remarks: { fastPace, quietVoice, longPause, turnedAway, contentGap },
 })
 
+const software = 'Программная инженерия'
+const data = 'Анализ данных'
+
+const person = (id: string, name: string, role: Role, department: string, position: string, email?: string): User => ({
+  id,
+  name,
+  email: email ?? `${id}@slidecoach.test`,
+  position,
+  department,
+  role,
+})
+
+const createUsers = (): User[] => [
+  person(demoUserIds.user, 'Айдана Омарова', 'user', software, 'Магистрант', demoEmails.user),
+  person(demoUserIds.manager, 'Серик Ахметов', 'manager', software, 'Руководитель программы', demoEmails.manager),
+  person(demoUserIds.admin, 'Динара Касымова', 'admin', 'Учебный отдел', 'Специалист', demoEmails.admin),
+  person('u4', 'Тимур Есенов', 'user', software, 'Магистрант'),
+  person('u5', 'Мадина Сапарова', 'user', software, 'Докторант'),
+  person('u6', 'Арман Жумабаев', 'user', data, 'Магистрант'),
+  person('u7', 'Камила Нурланова', 'user', data, 'Магистрант'),
+  person('u8', 'Ерлан Байжанов', 'manager', data, 'Заведующий кафедрой'),
+]
+
 /** Вымышленные данные для демонстрации. Даты считаются от сегодняшнего дня. */
-export const createSeed = (): MockDb => ({
-  user: { id: 'u1', name: 'Айдана Омарова', email: demoCredentials.email, role: 'Магистрант' },
+const createDemoWorkspace = (): Workspace => ({
   talks: [
     { id: 't1', title: 'Предзащита диссертации', event: 'Кафедра, закрытый показ', date: day(9), targetMinutes: 10 },
     { id: 't2', title: 'Доклад на студенческой конференции', event: 'Секция «Анализ данных»', date: day(24), targetMinutes: 7 },
@@ -60,6 +94,15 @@ export const createSeed = (): MockDb => ({
     rehearsal('r8', 't1', -2, 138, [2, 1, 1, 1, 0]),
   ],
 })
+
+export function createSeed(): MockDb {
+  const users = createUsers()
+  return { users, workspaces: { [demoUserIds.user]: createDemoWorkspace() }, registry: createRegistry(users) }
+}
+
+export function workspaceOf(db: MockDb, userId: string): Workspace {
+  return (db.workspaces[userId] ??= { talks: [], tasks: [], rehearsals: [] })
+}
 
 /** «База» mock-сервера хранится в localStorage, поэтому изменения переживают перезагрузку страницы. */
 export const mockDb = {

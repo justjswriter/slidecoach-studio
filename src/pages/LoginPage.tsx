@@ -1,5 +1,12 @@
-import { LoginContainer } from '@/features/auth'
+import { LoginContainer, type QuickAccount } from '@/features/auth'
+import { roleLabels, roles } from '@/shared/access'
+import { demoEmails, demoPassword } from '@/shared/config/demoAccounts'
 import styles from './pages.module.css'
+
+const quickAccounts: QuickAccount[] = roles.map((role) => ({
+  label: roleLabels[role],
+  credentials: { email: demoEmails[role], password: demoPassword },
+}))
 
 export function LoginPage() {
   return (
@@ -7,10 +14,7 @@ export function LoginPage() {
       <section className={styles.panel}>
         <h1>SlideCoach Studio</h1>
         <p>Подготовка выступлений и аналитика репетиций</p>
-        <LoginContainer />
-        <p className={styles.hint}>
-          Демо-вход: <code>demo@slidecoach.test</code>, пароль <code>demo1234</code>
-        </p>
+        <LoginContainer quickAccounts={quickAccounts} />
       </section>
     </main>
   )

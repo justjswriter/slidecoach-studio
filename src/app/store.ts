@@ -3,8 +3,10 @@ import { rehearsalsSlice } from '@/features/analytics'
 import { authSlice, sessionEnded } from '@/features/auth'
 import { remarksSlice } from '@/features/journal'
 import { notificationsSlice } from '@/features/notifications'
+import { registrySlice } from '@/features/registry'
 import { talksSlice } from '@/features/talks'
 import { tasksSlice } from '@/features/tasks'
+import { usersSlice } from '@/features/users'
 import type { HttpClient } from '@/shared/api/httpClient'
 import type { ThunkExtra } from '@/shared/store'
 import { createEventListeners } from './eventListeners'
@@ -16,6 +18,8 @@ const appReducer = combineReducers({
   [rehearsalsSlice.reducerPath]: rehearsalsSlice.reducer,
   [remarksSlice.reducerPath]: remarksSlice.reducer,
   [notificationsSlice.reducerPath]: notificationsSlice.reducer,
+  [registrySlice.reducerPath]: registrySlice.reducer,
+  [usersSlice.reducerPath]: usersSlice.reducer,
 })
 
 export type RootState = ReturnType<typeof appReducer>

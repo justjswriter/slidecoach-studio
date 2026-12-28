@@ -1,30 +1,21 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
-import { createMemoryRouter } from 'react-router'
-import { demoCredentials } from '@/mocks/db'
 import { server } from '@/mocks/server'
 import { tokenStorage } from '@/shared/api/tokenStorage'
-import { App } from './App'
-import { createApp } from './createApp'
-import { routes } from './routes'
-
-function renderApp(path = '/') {
-  render(<App store={createApp()} router={createMemoryRouter(routes, { initialEntries: [path] })} />)
-  return userEvent.setup()
-}
+import { demoEmails, demoPassword } from '@/shared/config/demoAccounts'
+import { renderApp } from '@/test/renderApp'
 
 describe('приложение целиком', () => {
-  it('не пускает гостя, а после входа показывает аналитику', async () => {
-    const user = renderApp('/tasks')
+  it('не пускает гостя с неверным паролем, а после входа показывает аналитику', async () => {
+    const { user } = renderApp('/', null)
 
-    await user.type(await screen.findByLabelText('Электронная почта'), demoCredentials.email)
+    await user.type(await screen.findByLabelText('Электронная почта'), demoEmails.user)
     await user.type(screen.getByLabelText('Пароль'), 'неверный')
     await user.click(screen.getByRole('button', { name: 'Войти' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Неверная почта или пароль')
 
     await user.clear(screen.getByLabelText('Пароль'))
-    await user.type(screen.getByLabelText('Пароль'), demoCredentials.password)
+    await user.type(screen.getByLabelText('Пароль'), demoPassword)
     await user.click(screen.getByRole('button', { name: 'Войти' }))
 
     expect(await screen.findByRole('heading', { name: 'Аналитика репетиций' })).toBeInTheDocument()
@@ -32,9 +23,8 @@ describe('приложение целиком', () => {
   })
 
   it('показывает ошибку загрузки и восстанавливается по кнопке «Повторить»', async () => {
-    tokenStorage.set(demoCredentials.token)
     server.use(http.get('*/api/tasks', () => HttpResponse.json({ message: 'Сбой базы' }, { status: 500 }), { once: true }))
-    const user = renderApp('/tasks')
+    const { user } = renderApp('/tasks', 'user')
 
     expect(await screen.findByText('Сбой базы')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Повторить' }))
@@ -43,8 +33,7 @@ describe('приложение целиком', () => {
   })
 
   it('смена статуса на доске переносит карточку и создаёт уведомление', async () => {
-    tokenStorage.set(demoCredentials.token)
-    const user = renderApp('/tasks?talk=t1')
+    const { user } = renderApp('/tasks?talk=t1', 'user')
 
     const select = await screen.findByLabelText('Статус задачи «Проверить подписи к рисункам»')
     await user.selectOptions(select, 'done')
@@ -56,7 +45,7 @@ describe('приложение целиком', () => {
 
   it('при истёкшей сессии возвращает на страницу входа', async () => {
     tokenStorage.set('expired-token')
-    renderApp('/')
+    renderApp('/', null)
 
     expect(await screen.findByRole('button', { name: 'Войти' })).toBeInTheDocument()
     expect(tokenStorage.get()).toBeNull()

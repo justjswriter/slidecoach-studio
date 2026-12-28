@@ -1,3 +1,6 @@
 .form { display: grid; gap: 16px; }
 .form button { justify-self: start; }
 .error { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--critical-soft); color: var(--critical); }
+.notice { margin: 0 0 16px; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); }
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+.quick button { padding: 6px 10px; font-size: 13px; }

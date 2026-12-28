@@ -2,7 +2,7 @@
   "name": "slidecoach-studio",
   "private": true,
   "version": "1.0.0",
-  "description": "Подготовка выступлений и аналитика репетиций (Advanced Frontend, Assignment 1)",
+  "description": "Подготовка выступлений и аналитика репетиций (Advanced Frontend)",
   "type": "module",
   "scripts": {
     "dev": "vite",
