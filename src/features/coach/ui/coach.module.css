@@ -80,5 +80,5 @@
   .createForm, .stage, .groups { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .session { grid-template-columns: minmax(0, 1fr); }
-  .table { display: block; overflow-x: auto; }
+  .table, .slides { display: block; overflow-x: auto; }
 }
