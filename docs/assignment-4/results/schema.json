@@ -1,0 +1,9 @@
+{
+  "unit": "мкс на одну проверку, медиана",
+  "email": 0.2,
+  "accountStep": 0.8,
+  "typical": 3.8,
+  "largest": 6.8,
+  "withErrors": 4.2,
+  "serverCallsIfInsideSchema": 37
+}

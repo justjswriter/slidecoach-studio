@@ -1,0 +1,19 @@
+{
+  "cpuThrottling": 4,
+  "email": {
+    "keys": 17,
+    "medianMs": 6.6,
+    "maxMs": 11.2
+  },
+  "password": {
+    "keys": 10,
+    "medianMs": 4.9,
+    "maxMs": 18.7
+  },
+  "serverCallsOnFirstStep": 1,
+  "summary": {
+    "keys": 111,
+    "medianMs": 4.1,
+    "maxMs": 19.1
+  }
+}

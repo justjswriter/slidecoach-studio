@@ -33,12 +33,13 @@ npm run dev
 | Assignment 1 | модульная архитектура | этот файл |
 | Assignment 2 | журнал на 5 000 записей, оптимизация | [docs/assignment-2](docs/assignment-2/README.md) |
 | Assignment 3 | асинхронные данные, маршруты, роли | [docs/assignment-3](docs/assignment-3/README.md) |
+| Assignment 4 | пошаговая форма заявки с проверками | [docs/assignment-4](docs/assignment-4/README.md) |
 
 ## Архитектура
 
 ![Архитектура](docs/architecture.svg)
 
-Схема показывает слои и модули первого задания. Модули `journal`, `registry` и `users` добавлены позже и устроены так же.
+Схема показывает слои и модули первого задания. Модули `journal`, `registry`, `users` и `application` добавлены позже и устроены так же.
 
 ```text
 src/
@@ -52,6 +53,7 @@ src/
     journal/        журнал замечаний
     registry/       реестр докладов, решение о допуске
     users/          пользователи и роли
+    application/    пошаговая заявка на доклад
     notifications/  лента уведомлений и тосты
     settings/       тема и настройки (Context API)
   shared/     общий код: HTTP-клиент, роли и права, хуки, UI-компоненты, типы store
@@ -87,6 +89,7 @@ src/
 | PATCH | `/api/tasks/:id` | смена статуса |
 | GET | `/api/rehearsals?talkId=` | репетиции |
 | GET, POST, PATCH | `/api/registry`, `/api/users` | см. [Assignment 3](docs/assignment-3/README.md) |
+| GET, POST | `/api/availability`, `/api/applications` | см. [Assignment 4](docs/assignment-4/README.md) |
 
 Все данные вымышленные и нужны только для демонстрации.
 

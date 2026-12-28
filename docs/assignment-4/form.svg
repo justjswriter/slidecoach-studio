@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 912" width="1180" height="912" font-family="Arial, Helvetica, sans-serif"><title>Форма заявки: устройство и модель данных</title><defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#56627a"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#56627a"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b92b2c"/></marker><marker id="bs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b92b2c"/></marker>
+</defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="19" font-weight="700" fill="#17202e">1. Устройство формы</text>
+<rect x="20" y="50" width="1140" height="66" rx="9" fill="#e2eefc" stroke="#1b64be" stroke-width="1.5"/>
+<text x="34" y="74" font-size="15" font-weight="700" fill="#17202e">ApplicationWizard: один маршрут /register/:step, одна форма на все шаги</text>
+<text x="34" y="96" font-size="13.5" fill="#56627a">Черновик, переходы, проверки на сервере, отправка. Шаги подключаются по одному, данные остаются в форме.</text>
+<rect x="20" y="136" width="212" height="58" rx="9" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="34" y="160" font-size="15" font-weight="700" fill="#17202e">1. Учётная запись</text>
+<text x="34" y="182" font-size="13.5" fill="#56627a">AccountStep</text>
+<rect x="252" y="136" width="212" height="58" rx="9" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="266" y="160" font-size="15" font-weight="700" fill="#17202e">2. Доклад</text>
+<text x="266" y="182" font-size="13.5" fill="#56627a">TalkStep</text>
+<rect x="484" y="136" width="212" height="58" rx="9" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="498" y="160" font-size="15" font-weight="700" fill="#17202e">3. Соавторы</text>
+<text x="498" y="182" font-size="13.5" fill="#56627a">CoauthorsStep, список</text>
+<rect x="716" y="136" width="212" height="58" rx="9" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="730" y="160" font-size="15" font-weight="700" fill="#17202e">4. План</text>
+<text x="730" y="182" font-size="13.5" fill="#56627a">PlanStep, список</text>
+<rect x="948" y="136" width="212" height="58" rx="9" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="962" y="160" font-size="15" font-weight="700" fill="#17202e">5. Отправка</text>
+<text x="962" y="182" font-size="13.5" fill="#56627a">ReviewStep</text>
+<path d="M232 165H250" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M464 165H482" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M696 165H714" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M928 165H946" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M126 194V238" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M590 194V238" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#as)"/>
+<path d="M1054 194V238" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="240" width="340" height="96" rx="9" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5"/>
+<text x="34" y="264" font-size="15" font-weight="700" fill="#17202e">useAvailability</text>
+<text x="34" y="286" font-size="13.5" fill="#56627a">пауза 400 мс, отмена старого запроса,</text>
+<text x="34" y="306" font-size="13.5" fill="#56627a">ответ привязан к значению,</text>
+<text x="34" y="326" font-size="13.5" fill="#56627a">для почты и названия доклада</text>
+<rect x="420" y="240" width="340" height="96" rx="9" fill="#fff" stroke="#1b64be" stroke-width="1.5"/>
+<text x="434" y="264" font-size="15" font-weight="700" fill="#17202e">React Hook Form</text>
+<text x="434" y="286" font-size="13.5" fill="#56627a">значения, ошибки, касания полей,</text>
+<text x="434" y="306" font-size="13.5" fill="#56627a">useFieldArray для списков,</text>
+<text x="434" y="326" font-size="13.5" fill="#56627a">проверка поля после ухода из него</text>
+<rect x="820" y="240" width="340" height="96" rx="9" fill="#fdf4ec" stroke="#b5651d" stroke-width="1.5"/>
+<text x="834" y="264" font-size="15" font-weight="700" fill="#17202e">submitApplication</text>
+<text x="834" y="286" font-size="13.5" fill="#56627a">только если схема пройдена и сервер</text>
+<text x="834" y="306" font-size="13.5" fill="#56627a">подтвердил почту и название</text>
+<path d="M590 336V378" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#as)"/>
+<rect x="420" y="380" width="340" height="76" rx="9" fill="#eef6ee" stroke="#006c10" stroke-width="1.5"/>
+<text x="434" y="404" font-size="15" font-weight="700" fill="#17202e">zodResolver + applicationSchema</text>
+<text x="434" y="426" font-size="13.5" fill="#56627a">правила полей, между полями</text>
+<text x="434" y="446" font-size="13.5" fill="#56627a">и между шагами</text>
+<rect x="20" y="380" width="340" height="76" rx="9" fill="#f3f6ee" stroke="#62802a" stroke-width="1.5"/>
+<text x="34" y="404" font-size="15" font-weight="700" fill="#17202e">Mock REST API</text>
+<text x="34" y="426" font-size="13.5" fill="#56627a">GET /api/availability</text>
+<text x="34" y="446" font-size="13.5" fill="#56627a">POST /api/applications</text>
+<rect x="820" y="380" width="340" height="76" rx="9" fill="#f7f9fc" stroke="#56627a" stroke-width="1.5"/>
+<text x="834" y="404" font-size="15" font-weight="700" fill="#17202e">sessionStorage</text>
+<text x="834" y="426" font-size="13.5" fill="#56627a">черновик без пароля,</text>
+<text x="834" y="446" font-size="13.5" fill="#56627a">живёт до закрытия вкладки</text>
+<path d="M190 336V378" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#as)"/>
+<path d="M420 440H362" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="391" y="474" font-size="13" text-anchor="middle" fill="#56627a">та же схема</text>
+<path d="M990 336V350H380V400H362" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M760 300H790V418H818" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="20" y1="500" x2="1160" y2="500" stroke="#d5dce6"/><text x="20" y="534" font-size="19" font-weight="700" fill="#17202e">2. Модель данных и связи между шагами</text>
+<rect x="20" y="618" width="170" height="65" rx="8" fill="#fff" stroke="#1b64be" stroke-width="1.5"/><path d="M20 650H190" stroke="#1b64be" stroke-width="1.2"/>
+<text x="32" y="640" font-size="15" font-weight="700" fill="#17202e">Application</text>
+<text x="32" y="670" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">consent</text>
+<rect x="300" y="558" width="250" height="149" rx="8" fill="#fff" stroke="#1b64be" stroke-width="1.5"/><path d="M300 590H550" stroke="#1b64be" stroke-width="1.2"/>
+<text x="312" y="580" font-size="15" font-weight="700" fill="#17202e">account</text>
+<text x="312" y="610" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">fullName</text>
+<text x="312" y="631" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">position</text>
+<text x="312" y="652" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">email</text>
+<text x="312" y="673" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">password</text>
+<text x="312" y="694" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">confirmPassword</text>
+<rect x="300" y="734" width="250" height="107" rx="8" fill="#fff" stroke="#1b64be" stroke-width="1.5"/><path d="M300 766H550" stroke="#1b64be" stroke-width="1.2"/>
+<text x="312" y="756" font-size="15" font-weight="700" fill="#17202e">coauthors[0..4]</text>
+<text x="312" y="786" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">fullName</text>
+<text x="312" y="807" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">email</text>
+<text x="312" y="828" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">organization</text>
+<rect x="760" y="558" width="270" height="170" rx="8" fill="#fff" stroke="#1b64be" stroke-width="1.5"/><path d="M760 590H1030" stroke="#1b64be" stroke-width="1.2"/>
+<text x="772" y="580" font-size="15" font-weight="700" fill="#17202e">talk</text>
+<text x="772" y="610" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">title</text>
+<text x="772" y="631" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">event, department</text>
+<text x="772" y="652" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">date</text>
+<text x="772" y="673" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">targetMinutes</text>
+<text x="772" y="694" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">format, phone</text>
+<text x="772" y="715" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">summary</text>
+<rect x="760" y="754" width="270" height="86" rx="8" fill="#fff" stroke="#1b64be" stroke-width="1.5"/><path d="M760 786H1030" stroke="#1b64be" stroke-width="1.2"/>
+<text x="772" y="776" font-size="15" font-weight="700" fill="#17202e">plan[2..8]</text>
+<text x="772" y="806" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">title</text>
+<text x="772" y="827" font-size="13.5" font-family="Menlo, Consolas, monospace" fill="#17202e">minutes</text>
+<path d="M190 650H240V628H298" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="282" y="620" font-size="13" text-anchor="start" fill="#56627a">1</text>
+<path d="M190 650H240V788H298" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="266" y="780" font-size="13" text-anchor="start" fill="#56627a">0..4</text>
+<path d="M105 683V864H680V788H758" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/><text x="718" y="780" font-size="13" fill="#56627a">2..8</text>
+<path d="M680 788V628H758" fill="none" stroke="#56627a" stroke-width="1.6" marker-end="url(#a)"/><text x="740" y="620" font-size="13" fill="#56627a">1</text>
+<path d="M425 707V732" fill="none" stroke="#b92b2c" stroke-width="1.8" stroke-dasharray="4 3"/><text x="436" y="725" font-size="13" fill="#b92b2c">почты не совпадают</text>
+<path d="M895 728V752" fill="none" stroke="#b92b2c" stroke-width="1.8" stroke-dasharray="4 3"/><text x="906" y="745" font-size="13" fill="#b92b2c">сумма минут ≤ targetMinutes</text>
+<path d="M560 679h10v21h-10" fill="none" stroke="#b92b2c" stroke-width="1.6"/><text x="578" y="694" font-size="13" fill="#b92b2c">совпадают</text>
+<path d="M1040 627h10v42h-10" fill="none" stroke="#b92b2c" stroke-width="1.6"/><text x="1056" y="646" font-size="13" fill="#b92b2c">предел</text><text x="1056" y="662" font-size="13" fill="#b92b2c">события</text>
+<path d="M1040 685h10v10h-10" fill="none" stroke="#b92b2c" stroke-width="1.6"/><text x="1056" y="695" font-size="13" fill="#b92b2c">онлайн: phone</text>
+<text x="20" y="902" font-size="13" fill="#b92b2c">Красным показаны правила, которые связывают несколько полей.</text></svg>
